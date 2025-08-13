@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wachira | Law Student • Justice Advocate • AI Consultant</title>
+  <meta name="description" content="Portfolio of Wachira — Law Student, Criminal Justice Advocate, AI Consultant & Prompt Engineering Specialist, Co-Founder & CEO at Touching Lives Charity Kenya." />
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root{
+      --bg: #0b1220;
+      --bg-soft:#0f172a;
+      --card:#0c1a2e;
+      --text:#e6eef8;
+      --muted:#9fb3c8;
+      --brand:#5eead4; /* teal */
+      --brand-2:#a78bfa; /* violet */
+      --accent:#fbbf24; /* amber */
+      --danger:#ef4444;
+      --ok:#22c55e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --glass: rgba(255,255,255,.06);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;height:100%;scroll-behavior:smooth}
+    body{
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text); background:
+      radial-gradient(1200px 600px at 80% -10%, #1e293b 0%, transparent 60%),
+      radial-gradient(800px 400px at -10% 20%, #1b3a4b 0%, transparent 60%),
+      linear-gradient(180deg, #0a0f1a 0%, #0b1220 100%);
+      min-height:100%;
+    }
+    .container{width:min(1100px,92%);margin-inline:auto}
+    a{color:inherit;text-decoration:none}
+    /* --- Top Nav --- */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(150%) blur(10px);
+      background:linear-gradient( to bottom, rgba(10,15,26,.85), rgba(10,15,26,.55) );
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .brand{display:flex;gap:.6rem;align-items:center;font-weight:700}
+    .brand img.logo{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow)}
+    .brand span{letter-spacing:.3px}
+    .nav-links{display:flex;gap:1rem}
+    .nav a{opacity:.9;padding:.5rem .8rem;border-radius:10px}
+    .nav a:hover{background:var(--glass)}
+    .menu-btn{display:none}
+    @media (max-width:860px){
+      .menu-btn{display:inline-flex;gap:.5rem;align-items:center;border:1px solid rgba(255,255,255,.12);padding:.45rem .7rem;border-radius:12px;background:var(--glass)}
+      .nav-links{display:none}
+      .nav.open .nav-links{display:flex;position:absolute;left:0;right:0;top:60px;background:rgba(10,15,26,.96);flex-direction:column;padding:.6rem;border-bottom:1px solid rgba(255,255,255,.08)}
+    }
+
+    /* --- Hero --- */
+    .hero{position:relative;padding:6rem 0 4rem;overflow:hidden}
+    .hero::after{
+      content:"";position:absolute;inset:-20%;
+      background:radial-gradient(800px 800px at 85% 20%, rgba(94,234,212,.18) 0%, transparent 40%),
+                 radial-gradient(900px 700px at 20% 0%, rgba(167,139,250,.12) 0%, transparent 40%);
+      z-index:-1;pointer-events:none
+    }
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+    @media (max-width:960px){.hero-grid{grid-template-columns:1fr}}
+    .badge{display:inline-flex;gap:.5rem;align-items:center;padding:.35rem .6rem;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:var(--glass);color:var(--muted);font-size:.9rem}
+    .title{font-size:clamp(2rem, 5.5vw, 3.4rem);line-height:1.1;margin:.8rem 0 .6rem}
+    .lead{color:var(--muted);font-size:1.06rem;margin:0 0 1.2rem}
+    .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+    .btn{padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(135deg, var(--brand) -10%, var(--brand-2) 100%);color:#0b1220;border-color:transparent;font-weight:700}
+    .btn.ghost:hover{background:var(--glass)}
+    .hero-card{
+      border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)
+    }
+    .kv{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.6rem}
+    .kv .k{
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;padding:.9rem
+    }
+    .kv .k strong{display:block;font-size:1.3rem}
+
+    /* --- Sections --- */
+    section{padding:3.5rem 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:1.2rem}
+    h2{font-size:clamp(1.4rem,4.2vw,2rem);margin:0}
+    p.muted{color:var(--muted);margin:0}
+    .grid{display:grid;gap:1rem}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:900px){.grid.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:1rem;transition:transform .25s ease, border-color .25s ease}
+    .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.18)}
+    .card h3{margin:.2rem 0 .4rem;font-size:1.1rem}
+    .card .meta{color:var(--muted);font-size:.92rem}
+
+    .pill{display:inline-block;padding:.28rem .6rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.86rem;color:var(--muted)}
+    .pills{display:flex;flex-wrap:wrap;gap:.5rem}
+
+    /* --- Timeline --- */
+    .timeline{position:relative;margin-left:.5rem}
+    .timeline::before{content:"";position:absolute;left:.6rem;top:.2rem;bottom:.2rem;width:2px;background:linear-gradient(to bottom, var(--brand), transparent)}
+    .tl-item{position:relative;padding-left:1.8rem;margin:1rem 0}
+    .tl-item::before{content:"";position:absolute;left:.1rem;top:.4rem;width:12px;height:12px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(94,234,212,.15)}
+    .tl-item h4{margin:.1rem 0}
+
+    /* --- Footer --- */
+    footer{padding:2rem 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+    .footer-inner{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .social{display:flex;gap:.6rem}
+    .social a{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:var(--glass)}
+
+    /* --- Small helpers --- */
+    .row{display:flex;gap:1rem;flex-wrap:wrap}
+    .hide{display:none}
+    .center{text-align:center}
+    .callout{border:1px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.03);padding:.9rem;border-radius:12px;color:var(--muted)}
+    .accent{color:var(--accent)}
+    .hero-photo{width:100%;border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover;max-height:420px}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Home">
+        <img class="logo" src="images/wachira.jpg" alt="Wachira logo" />
+        <span>Wachira</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="about.html">About</a>
+        <a href="focus.html">Focus</a>
+        <a href="experience.html">Experience</a>
+        <a href="initiatives.html">Initiatives</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Law • Justice • AI</span>
+        <h1 class="title">Wachira ,
+          <span class="accent">Law Student</span>, Criminal Justice Advocate & AI Consultant</h1>
+        <p class="lead">Prompt Engineering Specialist • Co-Founder & CEO at Touching Lives Charity Kenya • Startup & Community Leader • Certified in PBC, Criminal Justice & Psycho-social Health.</p>
+        <div class="cta">
+          <a class="btn primary" href="contact.html">Contact Me</a>
+          <a class="btn ghost" href="initiatives.html">View Work</a>
+          <a class="btn ghost" href="certifications.html">Certifications</a>
+        </div>
+        <div class="kv">
+          <div class="k"><strong>5k+</strong><span class="muted">Beneficiaries reached via Touching Lives</span></div>
+          <div class="k"><strong>20+</strong><span class="muted">Workshops & community events led</span></div>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="row" style="align-items:center;justify-content:space-between">
+          <strong>Quick Profile</strong>
+          <span class="pill">Open to work</span>
+        </div>
+        <img src="images/wachira.jpg" alt="Wachira portrait" class="hero-photo" style="margin-top:.8rem">
+        <div class="pills" style="margin-top:.7rem">
+          <span class="pill">Legal Research</span>
+          <span class="pill">Policy & Advocacy</span>
+          <span class="pill">AI in Justice</span>
+          <span class="pill">Prompt Engineering</span>
+          <span class="pill">Non-profit Leadership</span>
+        </div>
+        <div class="callout" style="margin-top:1rem">Seeking opportunities at the intersection of <strong>law, technology, and social impact</strong>. Let’s collaborate on projects that change lives.</div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>About</h2>
+        <p class="muted">Who I am & what drives me</p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Purpose</h3>
+          <p>I’m a university law student passionate about a justice system that is humane, data-informed, and accessible. I blend <strong>legal training</strong> with <strong>AI tooling</strong> to improve case prep, policy analysis, and community justice programs.</p>
+        </div>
+        <div class="card">
+          <h3>Now</h3>
+          <p>Co-founding <strong>Touching Lives Charity Kenya</strong>, coordinating initiatives in legal awareness, psychosocial support, and youth empowerment while consulting on ethical AI and prompt engineering for social good.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOCUS AREAS -->
+  <section id="focus">
+    <div class="container">
+      <div class="section-head">
+        <h2>Focus Areas</h2>
+        <p class="muted">How I create value</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Criminal Justice Advocacy</h3>
+          <p class="meta">Right to counsel • Legal literacy • Fair process</p>
+          <div class="pills">
+            <span class="pill">Court observations</span>
+            <span class="pill">Case briefs</span>
+            <span class="pill">Community clinics</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>AI + Law</h3>
+          <p class="meta">Research workflows • Evidence review • Policy drafts</p>
+          <div class="pills">
+            <span class="pill">Prompt systems</span>
+            <span class="pill">RAG for cases</span>
+            <span class="pill">Ethics & risk</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Community & Non-profit Leadership</h3>
+          <p class="meta">Program design • Partnerships • Impact tracking</p>
+          <div class="pills">
+            <span class="pill">Fundraising</span>
+            <span class="pill">Volunteer ops</span>
+            <span class="pill">Grant writing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE / TIMELINE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p class="muted">Highlights & roles</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <h4>Co-Founder & CEO — Touching Lives Charity Kenya</h4>
+          <p class="meta">Community programs • Legal aid outreach • 2023 → Present</p>
+          <p>Leading campaigns on legal awareness, psychosocial health, and education access. Built partnerships with campus groups and local leaders; managed fundraising and reporting.</p>
+        </div>
+        <div class="tl-item">
+          <h4>AI Consultant & Prompt Engineering Specialist</h4>
+          <p class="meta">Workflows • Document review • Training</p>
+          <p>Designed AI-assisted research pipelines (e.g., summarization, case extraction, FOI prep), with attention to privacy, bias, and responsible deployment.</p>
+        </div>
+        <div class="tl-item">
+          <h4>Criminal Justice Advocate</h4>
+          <p class="meta">Legal literacy • Court user support</p>
+          <p>Organized clinics and info sessions for youths and caregivers on rights, procedure, and diversion opportunities. Drafted accessible guides and checklists.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INITIATIVES / PROJECTS -->
+  <section id="initiatives">
+    <div class="container">
+      <div class="section-head">
+        <h2>Initiatives</h2>
+        <p class="muted">Selected work & impact</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <h3>Touching Lives: Legal Awareness Drive</h3>
+          <p>Designed a multi-week curriculum on basic rights, police interactions, and court processes. Delivered by students with mentor oversight; reached 1,000+ youths.</p>
+          <div class="pills"><span class="pill">Curriculum</span><span class="pill">Workshops</span><span class="pill">Impact</span></div>
+        </article>
+        <article class="card">
+          <h3>AI for Case Prep</h3>
+          <p>Built prompt libraries and red-teaming checklists for faster case summaries and precedent scans, cutting review time while improving consistency.</p>
+          <div class="pills"><span class="pill">Prompts</span><span class="pill">RAG</span><span class="pill">Policy</span></div>
+        </article>
+        <article class="card">
+          <h3>Psycho-social Health Peer Network</h3>
+          <p>Coordinated peer support sessions and referral pathways; created privacy-first guidelines and crisis checklists adopted by campus groups.</p>
+          <div class="pills"><span class="pill">Wellbeing</span><span class="pill">Guidelines</span><span class="pill">Referrals</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="container">
+      <div class="section-head">
+        <h2>Certifications</h2>
+        <p class="muted">Proof of competence</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>PBC (Public Benefit & Charity)</h3>
+          <p class="meta">Governance • Compliance • Reporting</p>
+        </div>
+        <div class="card">
+          <h3>Criminal Justice</h3>
+          <p class="meta">Procedures • Ethics • Advocacy</p>
+        </div>
+        <div class="card">
+          <h3>Psycho-social Health</h3>
+          <p class="meta">Safeguarding • Referrals • Group facilitation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p class="muted">Let’s build something meaningful</p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Get in touch</h3>
+          <p>Email: <a href="mailto:wachira@example.com">wachira@example.com</a><br/>
+             LinkedIn: <a href="#">linkedin.com/in/wachira</a><br/>
+             Charity: <a href="#">Touching Lives Charity Kenya</a></p>
+          <p class="callout">For speaking, internships, collaborations, and community work, use the form or email above.</p>
+        </div>
+        <form class="card" onsubmit="event.preventDefault(); alert('Thanks, your message has been noted. Connect email for real submissions.');">
+          <label>Name<br><input required aria-label="Name" style="width:100%;padding:.7rem;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:var(--text)"></label>
+          <div style="height:.6rem"></div>
+          <label>Email<br><input required type="email" aria-label="Email" style="width:100%;padding:.7rem;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:var(--text)"></label>
+          <div style="height:.6rem"></div>
+          <label>Message<br><textarea required rows="5" aria-label="Message" style="width:100%;padding:.7rem;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:var(--text)"></textarea></label>
+          <div style="display:flex;gap:.6rem;align-items:center;justify-content:space-between;margin-top:.8rem">
+            <button class="btn primary" type="submit">Send Message</button>
+            <span class="muted" style="font-size:.9rem">Response in 1–2 days</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Wachira. All rights reserved.</div>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="GitHub">GH</a>
+        <a href="#" aria-label="Email">@</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.querySelector('.nav');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn?.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    // Close menu on link click (mobile)
+    navLinks?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
